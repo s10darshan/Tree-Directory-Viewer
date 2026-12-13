@@ -1,8 +1,10 @@
 #include <stdio.h>
-#include <dirent.h>
 #include <string.h>
 
+/* C POSIX library that contains constructs that facilitate dir traversing */ 
+#include <dirent.h> 
 
+/* print the name of the file and dir with indents */
 void print_file(const char *name, int is_dir, int indent){
 
     if (indent)
@@ -15,14 +17,20 @@ void print_file(const char *name, int is_dir, int indent){
 
 }
 
+/* traverse the dir and sub-dir through recursion */
 int walk(const char *path, int indent){
-    DIR *dir = opendir(path);
+    /* opening the dir */
+    DIR *dir = opendir(path); // DIR: a type representing a dir stream
+
+    /* Input validation */
     if (!dir){
         perror("opendir");
         return 1;
     }
 
     struct dirent *dp;
+
+    /* reading the dir until we read NULL/EOF */
     while((dp = readdir(dir)) != NULL){
         const char *name = dp->d_name;
         printf("%s\n", name);
@@ -31,6 +39,7 @@ int walk(const char *path, int indent){
         if (strcmp(name, ".") || strcmp(name, ".."))
             continue;
 
+        // if (dp->d_type)
         print_file(name, 1, 3);
 
         // walk to the subpaths
@@ -45,6 +54,7 @@ int walk(const char *path, int indent){
         
     }
 
+    /* closing the dir */
     closedir(dir);
 }
 
