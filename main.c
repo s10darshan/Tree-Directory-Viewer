@@ -3,7 +3,10 @@
 #include <string.h>
 
 
-void print_file(const char *name, int is_dir){
+void print_file(const char *name, int is_dir, int indent){
+
+    if (indent)
+        printf("%*c", indent*2, ' ');
 
     if(is_dir)
         printf("\033[0;34m%s\033[0m\n", name);
@@ -12,7 +15,7 @@ void print_file(const char *name, int is_dir){
 
 }
 
-int walk(const char *path){
+int walk(const char *path, int indent){
     DIR *dir = opendir(path);
     if (!dir){
         perror("opendir");
@@ -28,19 +31,27 @@ int walk(const char *path){
         if (strcmp(name, ".") || strcmp(name, ".."))
             continue;
 
+        print_file(name, 1, 3);
+
+        // walk to the subpaths
+
+        size_t len = strlen(path) + strlen(name) + 2;
+        char sub_path[len];
+
+        snprintf(sub_path, len, "%s/%s", path, name);
+        walk(sub_path, indent+1);
+
+        print_file(name, 0, indent);
+        
     }
 
     closedir(dir);
 }
 
-int main(int argc, char **argv){
+int main(){
     const char *path = "."; // default path is the current dir
 
-    if (argc > 1){
-        path = argv[1];
-    }
-
-    int err = walk(path);
+    int err = walk(path, 0);
 
     return err;
 }
