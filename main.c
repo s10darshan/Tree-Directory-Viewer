@@ -1,5 +1,16 @@
 #include <stdio.h>
 #include <dirent.h>
+#include <string.h>
+
+
+void print_file(const char *name, int is_dir){
+
+    if(is_dir)
+        printf("\033[0;34m%s\033[0m\n", name);
+    else
+        printf("%s", name);
+
+}
 
 int walk(const char *path){
     DIR *dir = opendir(path);
@@ -12,6 +23,11 @@ int walk(const char *path){
     while((dp = readdir(dir)) != NULL){
         const char *name = dp->d_name;
         printf("%s\n", name);
+
+        // ignore files
+        if (strcmp(name, ".") || strcmp(name, ".."))
+            continue;
+
     }
 
     closedir(dir);
