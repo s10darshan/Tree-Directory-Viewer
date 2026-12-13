@@ -11,7 +11,7 @@ int walk(const char *path){
     struct dirent *dp;
     while((dp = readdir(dir)) != NULL){
         const char *name = dp->d_name;
-        print("%s\n", name);
+        printf("%s\n", name);
     }
 
     closedir(dir);
