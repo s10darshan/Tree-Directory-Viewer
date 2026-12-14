@@ -60,6 +60,7 @@ int walk(const char *path, int indent){
             '1' if dir, else '0'
         */
         if (stat(sub_path, &st) == 0 && S_ISDIR(st.st_mode)){
+            /* middle argument determines file or dir; '1' for dir, else '0' */
             print_file(name, 1, indent);
 
             // walk to the subpaths
